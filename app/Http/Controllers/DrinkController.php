@@ -33,4 +33,33 @@ class DrinkController extends Controller
         $drinks = DB::table('drinks')->get();
         return response()->json($drinks);
     }
+
+    public function update($id, Request $request)
+    {
+        $data = $request->all();
+        
+        DB::table('drinks')->where('id', $id)->update([
+            'name'        => $data['name'],
+            'description' => $data['description'],
+            'image'       => $data['image'] ?? null, 
+            'price'       => $data['price'],
+            'updated_at'  => now(),
+        ]);
+
+        return response()->json([
+            'status' => 'success',
+            'message' => 'Data updated successfully',
+            'data' => $data
+        ]);
+    }
+
+    public function destroy($id)
+    {
+        DB::table('drinks')->where('id', $id)->delete();
+
+        return response()->json([
+            'status' => 'success',
+            'message' => 'Data deleted successfully'
+        ]);
+    }
 }

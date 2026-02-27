@@ -34,4 +34,34 @@ class DessertController extends Controller
         $desserts = DB::table('desserts')->get();
         return response()->json($desserts);
     }
+
+    public function update($id, Request $request)
+    {
+        $data = $request->all();
+        
+        DB::table('desserts')->where('id', $id)->update([
+            'name'        => $data['name'],
+            'description' => $data['description'],
+            'image'       => $data['image'] ?? null, 
+            'duration'    => $data['duration'],
+            'price'       => $data['price'],
+            'updated_at'  => now(),
+        ]);
+
+        return response()->json([
+            'status' => 'success',
+            'message' => 'Data updated successfully',
+            'data' => $data
+        ]);
+    }
+
+    public function destroy($id)
+    {
+        DB::table('desserts')->where('id', $id)->delete();
+
+        return response()->json([
+            'status' => 'success',
+            'message' => 'Data deleted successfully'
+        ]);
+    }
 }

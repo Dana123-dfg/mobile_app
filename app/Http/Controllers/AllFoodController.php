@@ -33,4 +33,34 @@ class AllFoodController extends Controller
         $_all_foods = DB::table('_all_foods')->get();
         return response()->json($_all_foods);
     }
+
+    public function update($id, Request $request)
+    {
+        $data = $request->all();
+        
+        DB::table('_all_foods')->where('id', $id)->update([
+            'name'        => $data['name'],
+            'description' => $data['description'],
+            'image'       => $data['image'] ?? null, 
+            'duration'    => $data['duration'],
+            'price'       => $data['price'],
+            'updated_at'  => now(),
+        ]);
+
+        return response()->json([
+            'status' => 'success',
+            'message' => 'Data updated successfully',
+            'data' => $data
+        ]);
+    }
+
+    public function destroy($id)
+    {
+        DB::table('_all_foods')->where('id', $id)->delete();
+
+        return response()->json([
+            'status' => 'success',
+            'message' => 'Data deleted successfully'
+        ]);
+    }
 }

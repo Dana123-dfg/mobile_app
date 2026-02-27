@@ -34,4 +34,34 @@ class PopularFoodController extends Controller
         $popularfoods = DB::table('popularfoods')->get();
         return response()->json($popularfoods);
     }
+
+    public function update($id, Request $request)
+    {
+        $data = $request->all();
+        
+        DB::table('popularfoods')->where('id', $id)->update([
+            'name'        => $data['name'],
+            'description' => $data['description'],
+            'image'       => $data['image'] ?? null, 
+            'duration'    => $data['duration'],
+            'price'       => $data['price'],
+            'updated_at'  => now(),
+        ]);
+
+        return response()->json([
+            'status' => 'success',
+            'message' => 'Data updated successfully',
+            'data' => $data
+        ]);
+    }
+
+    public function destroy($id)
+    {
+        DB::table('popularfoods')->where('id', $id)->delete();
+
+        return response()->json([
+            'status' => 'success',
+            'message' => 'Data deleted successfully'
+        ]);
+    }
 }
